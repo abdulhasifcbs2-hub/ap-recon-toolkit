@@ -1,0 +1,6 @@
+# Never commit real finance data
+*.csv
+!sample-data/*.csv
+.env
+.DS_Store
+node_modules/
