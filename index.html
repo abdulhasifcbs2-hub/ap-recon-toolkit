@@ -4,59 +4,88 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AP Recon Toolkit — Vendor Reconciliation &amp; Ageing Checker</title>
-<meta name="description" content="Free browser-based Accounts Payable vendor reconciliation and AP ageing checker. All processing happens locally in your browser.">
+<meta name="description" content="Free browser-based Accounts Payable vendor reconciliation and AP ageing checker. All processing happens locally in your browser — no uploads, no tracking.">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<a class="skip" href="#main">Skip to main content</a>
 <header>
-  <h1>AP Recon Toolkit</h1>
+  <div class="headrow">
+    <h1>AP Recon Toolkit</h1>
+    <button id="themeToggle" type="button" aria-pressed="false" aria-label="Toggle dark mode">🌙 Dark mode</button>
+  </div>
   <p>Vendor reconciliation + AP ageing checker for Accounts Payable teams.</p>
-  <p class="privacy">🔒 Privacy first: all processing happens locally in your browser. No file is uploaded, no data leaves your device.</p>
+  <p class="privacy">🔒 Privacy first: all processing happens locally in your browser. No file is uploaded, no data leaves your device, no tracking.</p>
 </header>
 
-<main>
-  <section class="card">
-    <h2>1. Load your data</h2>
-    <p>CSV format (header row required): <code>invoice_ref,supplier,invoice_date,due_date,amount</code><br>
-    Amounts can be negative for credit notes. Dates: <code>YYYY-MM-DD</code>.</p>
+<main id="main">
+  <section class="card" aria-labelledby="loadHeading">
+    <h2 id="loadHeading">1. Load your data</h2>
+    <p>CSV with a header row. Standard columns:
+    <code>invoice_ref,supplier,invoice_date,due_date,amount</code><br>
+    Common ERP / statement headers are also recognised automatically
+    (e.g. <code>Invoice Number</code>, <code>Supplier Name</code>, <code>Open Amount</code>,
+    or separate <code>Debit</code>/<code>Credit</code> columns).
+    Credit notes: negative amount, <code>(150.00)</code> or <code>150.00-</code>.
+    Dates: <code>YYYY-MM-DD</code>, <code>DD/MM/YYYY</code> or <code>05-Dec-2026</code>.
+    You can also drag &amp; drop a CSV file onto either panel.</p>
     <div class="grid">
-      <div>
+      <div id="ledgerZone" class="dropzone" aria-label="AP ledger drop zone">
         <label for="ledgerFile">AP ledger (your books) — upload CSV</label>
-        <input type="file" id="ledgerFile" accept=".csv,text/csv">
-        <label for="ledgerText">…or paste AP ledger CSV</label>
-        <textarea id="ledgerText" rows="7" placeholder="invoice_ref,supplier,invoice_date,due_date,amount"></textarea>
+        <input type="file" id="ledgerFile" accept=".csv,text/csv" aria-describedby="ledgerHint">
+        <p id="ledgerHint" class="hint">…or drag &amp; drop the file here, or paste below.</p>
+        <label for="ledgerText">Paste AP ledger CSV</label>
+        <textarea id="ledgerText" rows="7" spellcheck="false" placeholder="invoice_ref,supplier,invoice_date,due_date,amount"></textarea>
       </div>
-      <div>
+      <div id="stmtZone" class="dropzone" aria-label="Supplier statement drop zone">
         <label for="stmtFile">Supplier statement — upload CSV</label>
-        <input type="file" id="stmtFile" accept=".csv,text/csv">
-        <label for="stmtText">…or paste supplier statement CSV</label>
-        <textarea id="stmtText" rows="7" placeholder="invoice_ref,supplier,invoice_date,due_date,amount"></textarea>
+        <input type="file" id="stmtFile" accept=".csv,text/csv" aria-describedby="stmtHint">
+        <p id="stmtHint" class="hint">…or drag &amp; drop the file here, or paste below.</p>
+        <label for="stmtText">Paste supplier statement CSV</label>
+        <textarea id="stmtText" rows="7" spellcheck="false" placeholder="invoice_ref,supplier,invoice_date,due_date,amount"></textarea>
       </div>
     </div>
     <div class="actions">
       <button id="loadSample" type="button">Load dummy sample data</button>
-      <label>Ageing as of <input type="date" id="asOf"></label>
+      <label for="asOf">Ageing as of <input type="date" id="asOf"></label>
       <button id="run" type="button" class="primary">Run reconciliation</button>
       <button id="exportBtn" type="button" disabled>Export exceptions CSV</button>
+      <button id="printBtn" type="button" disabled>Print / save PDF summary</button>
     </div>
-    <p id="status" role="status"></p>
+    <p id="status" role="status" aria-live="polite"></p>
   </section>
 
-  <section class="card" id="summaryCard" hidden>
-    <h2>2. Summary</h2>
+  <section class="card" id="summaryCard" hidden aria-labelledby="summaryHeading">
+    <h2 id="summaryHeading">2. Summary</h2>
     <div id="summary" class="summary"></div>
     <h3>AP ageing (ledger, by due date)</h3>
     <div id="ageing"></div>
   </section>
 
-  <section class="card" id="resultsCard" hidden>
-    <h2>3. Results</h2>
+  <section class="card" id="resultsCard" hidden aria-labelledby="resultsHeading">
+    <h2 id="resultsHeading">3. Results</h2>
+    <div class="filters">
+      <label for="filterQuery">Search exceptions
+        <input type="search" id="filterQuery" placeholder="Invoice ref or supplier…" autocomplete="off">
+      </label>
+      <label for="filterStatus">Status
+        <select id="filterStatus">
+          <option value="all">All (grouped view)</option>
+          <option value="amount_difference">Amount differences</option>
+          <option value="only_in_ledger">Only in ledger</option>
+          <option value="only_in_statement">Only on statement</option>
+          <option value="possible_duplicate">Possible duplicates</option>
+        </select>
+      </label>
+    </div>
     <div id="results"></div>
   </section>
 </main>
 
 <footer>
-  <p>Open source (MIT). Built for AP accountants — especially F&amp;B / hospitality teams in the GCC working with ERP exports (e.g. Oracle Fusion). Dummy sample data only; never paste real bank details.</p>
+  <p>Open source (MIT) · <a href="https://github.com/abdulhasifcbs2-hub/ap-recon-toolkit">GitHub repository</a> ·
+  Built for AP accountants — especially F&amp;B / hospitality teams in the GCC working with ERP exports (e.g. Oracle Fusion).
+  Dummy sample data only; never paste real bank details — this tool does not need them.</p>
 </footer>
 <script src="app.js"></script>
 </body>
