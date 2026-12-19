@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AP Recon Toolkit — Vendor Reconciliation &amp; Ageing Checker</title>
+<meta name="description" content="Free browser-based Accounts Payable vendor reconciliation and AP ageing checker. All processing happens locally in your browser.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>AP Recon Toolkit</h1>
+  <p>Vendor reconciliation + AP ageing checker for Accounts Payable teams.</p>
+  <p class="privacy">🔒 Privacy first: all processing happens locally in your browser. No file is uploaded, no data leaves your device.</p>
+</header>
+
+<main>
+  <section class="card">
+    <h2>1. Load your data</h2>
+    <p>CSV format (header row required): <code>invoice_ref,supplier,invoice_date,due_date,amount</code><br>
+    Amounts can be negative for credit notes. Dates: <code>YYYY-MM-DD</code>.</p>
+    <div class="grid">
+      <div>
+        <label for="ledgerFile">AP ledger (your books) — upload CSV</label>
+        <input type="file" id="ledgerFile" accept=".csv,text/csv">
+        <label for="ledgerText">…or paste AP ledger CSV</label>
+        <textarea id="ledgerText" rows="7" placeholder="invoice_ref,supplier,invoice_date,due_date,amount"></textarea>
+      </div>
+      <div>
+        <label for="stmtFile">Supplier statement — upload CSV</label>
+        <input type="file" id="stmtFile" accept=".csv,text/csv">
+        <label for="stmtText">…or paste supplier statement CSV</label>
+        <textarea id="stmtText" rows="7" placeholder="invoice_ref,supplier,invoice_date,due_date,amount"></textarea>
+      </div>
+    </div>
+    <div class="actions">
+      <button id="loadSample" type="button">Load dummy sample data</button>
+      <label>Ageing as of <input type="date" id="asOf"></label>
+      <button id="run" type="button" class="primary">Run reconciliation</button>
+      <button id="exportBtn" type="button" disabled>Export exceptions CSV</button>
+    </div>
+    <p id="status" role="status"></p>
+  </section>
+
+  <section class="card" id="summaryCard" hidden>
+    <h2>2. Summary</h2>
+    <div id="summary" class="summary"></div>
+    <h3>AP ageing (ledger, by due date)</h3>
+    <div id="ageing"></div>
+  </section>
+
+  <section class="card" id="resultsCard" hidden>
+    <h2>3. Results</h2>
+    <div id="results"></div>
+  </section>
+</main>
+
+<footer>
+  <p>Open source (MIT). Built for AP accountants — especially F&amp;B / hospitality teams in the GCC working with ERP exports (e.g. Oracle Fusion). Dummy sample data only; never paste real bank details.</p>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>

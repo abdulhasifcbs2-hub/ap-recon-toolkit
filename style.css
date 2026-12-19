@@ -1,0 +1,33 @@
+:root{--bg:#f6f7f9;--card:#fff;--text:#17202a;--muted:#5d6d7e;--accent:#0e7c61;--accent2:#0a5c48;--border:#d5dbdb;--bad:#b03a2e;--warn:#b7950b;--good:#1e8449}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.5}
+header,main,footer{max-width:1080px;margin:0 auto;padding:20px}
+header h1{margin:8px 0 4px;font-size:2rem}
+.privacy{background:#e8f6f0;border:1px solid #a9dfc9;padding:10px 14px;border-radius:8px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:20px;margin:16px 0;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+@media(max-width:760px){.grid{grid-template-columns:1fr}}
+label{display:block;font-weight:600;margin:12px 0 6px}
+textarea{width:100%;font-family:ui-monospace,Consolas,monospace;font-size:.85rem;padding:10px;border:1px solid var(--border);border-radius:8px}
+input[type=file],input[type=date]{padding:8px;border:1px solid var(--border);border-radius:8px;background:#fff}
+.actions{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin-top:16px}
+button{padding:10px 16px;border:1px solid var(--border);border-radius:8px;background:#fff;cursor:pointer;font-weight:600}
+button:hover{border-color:var(--accent)}
+button.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+button.primary:hover{background:var(--accent2)}
+button:disabled{opacity:.45;cursor:not-allowed}
+code{background:#eef2f3;padding:1px 5px;border-radius:4px}
+.summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.stat{border:1px solid var(--border);border-radius:10px;padding:14px}
+.stat b{display:block;font-size:1.4rem}
+.stat span{color:var(--muted);font-size:.9rem}
+table{width:100%;border-collapse:collapse;margin:10px 0 24px;font-size:.92rem}
+th,td{border-bottom:1px solid var(--border);padding:8px;text-align:left;vertical-align:top}
+th{background:#f2f4f4}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+.tag{display:inline-block;padding:2px 8px;border-radius:999px;font-size:.8rem;font-weight:700}
+.tag.matched{background:#e8f6f0;color:var(--good)}
+.tag.diff{background:#fef9e7;color:var(--warn)}
+.tag.missing{background:#fdedec;color:var(--bad)}
+footer{color:var(--muted);font-size:.9rem}
+#status{font-weight:600}
